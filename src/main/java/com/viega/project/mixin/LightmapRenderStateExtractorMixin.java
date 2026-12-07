@@ -12,7 +12,7 @@ public class LightmapRenderStateExtractorMixin {
     private float viegaDarkerNights(float skyDarken) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level != null && mc.level.dimensionType().hasSkyLight()) {
-            long time = mc.level.getDayTime() % 24000L;
+            long time = mc.level.getOverworldClockTime() % 24000L;
             if (time >= 13000L && time <= 23000L) {
                 return Math.min(skyDarken, 0.03f);
             }
