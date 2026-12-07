@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(FogRenderer.class)
 public class FogRendererMixin {
     @Inject(method = "setupFog", at = @At("RETURN"))
-    private void viegaWeatherFog(
+    private void viegaAtmosphereFog(
         Camera camera,
         int renderDistanceInChunks,
         DeltaTracker deltaTracker,
@@ -23,7 +23,7 @@ public class FogRendererMixin {
         ClientLevel level,
         CallbackInfoReturnable<FogData> cir
     ) {
-        if (level == null || !level.isRaining()) {
+        if (level == null) {
             return;
         }
 
@@ -32,20 +32,30 @@ public class FogRendererMixin {
             return;
         }
 
-        BlockPos pos = camera.blockPosition();
-        Biome biome = level.getBiome(pos).value();
-        boolean isSnowing = biome.coldEnoughToSnow(pos, level.getSeaLevel());
+        long time = level.getOverworldClockTime() % 24000L;
+        boolean isNight = level.dimensionType().hasSkyLight() && time >= 13000L && time <= 23000L;
 
-        if (isSnowing) {
-            fog.environmentalStart = 2.0f;
-            fog.environmentalEnd = 16.0f;
-            fog.renderDistanceStart = 2.0f;
-            fog.renderDistanceEnd = 16.0f;
-        } else {
-            fog.environmentalStart = 8.0f;
-            fog.environmentalEnd = 45.0f;
-            fog.renderDistanceStart = 8.0f;
-            fog.renderDistanceEnd = 45.0f;
+        if (level.isRaining()) {
+            BlockPos pos = camera.blockPosition();
+            Biome biome = level.getBiome(pos).value();
+            boolean isSnowing = biome.coldEnoughToSnow(pos, level.getSeaLevel());
+
+            if (isSnowing) {
+                fog.environmentalStart = 2.0f;
+                fog.environmentalEnd = 16.0f;
+                fog.renderDistanceStart = 2.0f;
+                fog.renderDistanceEnd = 16.0f;
+            } else {
+                fog.environmentalStart = 8.0f;
+                fog.environmentalEnd = 45.0f;
+                fog.renderDistanceStart = 8.0f;
+                fog.renderDistanceEnd = 45.0f;
+            }
+        } else if (isNight) {
+            fog.environmentalStart = 4.0f;
+            fog.environmentalEnd = 28.0f;
+            fog.renderDistanceStart = 4.0f;
+            fog.renderDistanceEnd = 28.0f;
         }
     }
 }
