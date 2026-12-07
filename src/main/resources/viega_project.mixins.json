@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "com.viega.project.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "ServerLevelMixin",
+    "SleepStatusMixin"
+  ],
+  "client": [
+    "FogRendererMixin",
+    "LightmapRenderStateExtractorMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

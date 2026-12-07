@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "viega_project",
+  "version": "${version}",
+  "name": "Viega Project",
+  "description": "Hardcore atmosphere and survival tweaks.",
+  "authors": ["Viega"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.viega.project.ViegaProjectMod"
+    ],
+    "client": [
+      "com.viega.project.ViegaProjectClient"
+    ]
+  },
+  "mixins": [
+    "viega_project.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
