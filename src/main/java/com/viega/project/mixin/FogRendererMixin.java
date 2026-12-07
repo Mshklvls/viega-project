@@ -32,7 +32,7 @@ public class FogRendererMixin {
             return;
         }
 
-        BlockPos pos = camera.getBlockPosition();
+        BlockPos pos = camera.blockPosition();
         Biome biome = level.getBiome(pos).value();
         boolean isSnowing = biome.coldEnoughToSnow(pos, level.getSeaLevel());
 
