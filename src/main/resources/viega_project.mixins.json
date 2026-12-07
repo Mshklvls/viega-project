@@ -7,8 +7,7 @@
     "SleepStatusMixin"
   ],
   "client": [
-    "FogRendererMixin",
-    "LightmapRenderStateExtractorMixin"
+    "FogRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
