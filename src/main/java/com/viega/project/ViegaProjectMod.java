@@ -39,15 +39,13 @@ public class ViegaProjectMod implements ModInitializer {
 
                     if (ticks < REQUIRED_SLEEP_TICKS && ticks % 20 == 0) {
                         int secondsLeft = (REQUIRED_SLEEP_TICKS - ticks) / 20;
-                        player.displayClientMessage(
-                            Component.literal("Отдых до защиты от фантомов: " + secondsLeft + " сек."),
-                            true
+                        player.sendOverlayMessage(
+                            Component.literal("Отдых до защиты от фантомов: " + secondsLeft + " сек.")
                         );
                     } else if (ticks == REQUIRED_SLEEP_TICKS) {
                         player.resetStat(Stats.CUSTOM.get(Stats.TIME_SINCE_REST));
-                        player.displayClientMessage(
-                            Component.literal("Вы отдохнули! Фантомы не появятся этой ночью."),
-                            true
+                        player.sendOverlayMessage(
+                            Component.literal("Вы отдохнули! Фантомы не появятся этой ночью.")
                         );
                     }
                 } else {
