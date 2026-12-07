@@ -24,7 +24,7 @@ public class ViegaProjectClient implements ClientModInitializer {
             return;
         }
 
-        long dayTime = mc.level.getDayTime() % 24000L;
+        long dayTime = mc.level.getOverworldClockTime() % 24000L;
         int hours = (int) ((dayTime / 1000L + 6) % 24);
         int minutes = (int) ((dayTime % 1000L) * 60L / 1000L);
 
